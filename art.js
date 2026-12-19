@@ -72,10 +72,11 @@
   /* ---------- scener sett ovenfra (320 x 240) ---------- */
   const GRASS = '#BFE3B4', ROAD = '#5d6470', LINE = '#fff';
   const COL = { du: '#FF5A6E', A: '#3B82F6', B: '#F5A524', C: '#8B5CF6' };
-  const car = (x, y, rot, label, col, w = 24, h = 40) =>
+  const car = (x, y, rot, label, col, w = 24, h = 40) => { const du = label === 'DU'; if (du) col = '#BFE5C3'; return (
     `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="7" fill="${col}" stroke="#fff" stroke-width="2"/>
-     <rect x="${-w / 2 + 3}" y="${-h / 2 + 7}" width="${w - 6}" height="8" rx="3" fill="#dff1ff"/><rect x="${-w / 2 + 4}" y="${h / 2 - 11}" width="${w - 8}" height="5" rx="2" fill="#dff1ff" opacity=".8"/></g>
-     <text x="${x}" y="${y + 5}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="${label.length > 1 ? 10 : 13}" fill="#fff" stroke="#0006" stroke-width=".5">${label}</text>`;
+     <rect x="${-w / 2 + 3}" y="${-h / 2 + 7}" width="${w - 6}" height="8" rx="3" fill="#dff1ff"/><rect x="${-w / 2 + 4}" y="${h / 2 - 11}" width="${w - 8}" height="5" rx="2" fill="#dff1ff" opacity=".8"/>
+     ${du ? `<rect x="${-w / 2 + 3.5}" y="${-h / 2 + 11}" width="${w - 7}" height="${h - 18}" rx="4" fill="#15171C"/>` : ''}</g>
+     <text x="${x}" y="${y + 5}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="${label.length > 1 ? 10 : 13}" fill="#fff" stroke="#0006" stroke-width=".5">${label}</text>`); };
   const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>`;
   const miniSign = (k, x, y) => `<g transform="translate(${x - 13} ${y - 13}) scale(.22)"><circle cx="60" cy="60" r="66" fill="#fff" opacity=".9"/>${SIGNS[k]()}</g>`;
 
@@ -178,14 +179,22 @@
 
   /* ---------- mopedbil sett fra siden (forside / ikon) ---------- */
   const mopedbil = () => wrap('0 0 300 170', `
-    <ellipse cx="150" cy="150" rx="120" ry="9" fill="#1F2340" opacity=".12"/>
-    <path d="M38 128 V92 Q38 76 56 72 L84 40 Q90 32 102 32 H190 Q204 32 212 44 L232 76 L252 82 Q264 86 264 100 V128 Z" fill="#FF5A6E"/>
-    <path d="M96 44 H144 V76 H68 Z" fill="#DFF3FF"/><path d="M154 44 H188 Q196 44 200 50 L216 76 H154 Z" fill="#DFF3FF"/>
-    <path d="M149 40 V126" stroke="#D93A52" stroke-width="3"/><rect x="160" y="88" width="16" height="5" rx="2.5" fill="#D93A52"/>
-    <rect x="254" y="96" width="12" height="10" rx="4" fill="#FFE08A"/><rect x="36" y="94" width="8" height="12" rx="3" fill="#B3123A"/>
-    <rect x="30" y="122" width="240" height="10" rx="5" fill="#1F2340"/>
-    <g fill="#1F2340"><circle cx="88" cy="132" r="22"/><circle cx="218" cy="132" r="22"/></g>
-    <g fill="#E9ECF5"><circle cx="88" cy="132" r="10"/><circle cx="218" cy="132" r="10"/></g>`, 'art-hero');
+    <ellipse cx="150" cy="153" rx="100" ry="8" fill="#1F2340" opacity=".12"/>
+<g transform="translate(30 -13) scale(.8 1.1)">
+    <path d="M40 130 V92 Q40 82 50 80 L80 76 L118 34 Q123 28 132 28 H236 Q250 28 254 42 L262 84 V130 Z" fill="#BFE5C3"/>
+    <path d="M40 112 H262 V130 H40 Z" fill="#A9D7B0"/>
+    <path d="M52 80 L80 76 L118 34 Q123 28 132 28 H236 Q247 28 251 35 H196 V82 H98 L60 85 Z" fill="#15171C"/>
+    <path d="M133 40 H188 V77 H105 Z" fill="#2E3947"/><path d="M142 40 H162 L136 77 H116 Z" fill="#fff" opacity=".13"/>
+    <path d="M236 35 H251 L258 78 H236 Z" fill="#15171C"/>
+    <path d="M100 84 V126 M196 82 V126" stroke="#8FC09A" stroke-width="1.5" fill="none"/>
+    <path d="M105 86 H112 L135 126 H127 Z" fill="#15171C"/><path d="M121 98 H206 L202 106 H126 Z" fill="#15171C"/>
+    <rect x="172" y="87" width="16" height="5" rx="2.5" fill="#D9F1DB" stroke="#8FC09A"/>
+    <path d="M90 70 h17 q5 0 5 5 v4 h-19 q-5 0 -5 -5 Z" fill="#BFE5C3" stroke="#8FC09A" stroke-width="1.2"/>
+    <rect x="40" y="88" width="42" height="4" rx="2" fill="#15171C"/><rect x="74" y="88" width="8" height="4" rx="2" fill="#FF9F43"/>
+    <rect x="40" y="101" width="24" height="6" rx="2" fill="#15171C"/><rect x="258" y="86" width="5" height="14" rx="2" fill="#E5484D"/></g>
+    <g transform="translate(104 128)"><circle r="24" fill="#15171C"/><circle r="15.5" fill="#F2F4F5"/>
+      <path d="M-12 -3 L-3 -12 L12 3 L3 12 Z M12 -3 L3 -12 L-12 3 L-3 12 Z" fill="#15171C"/><circle r="5.5" fill="#F2F4F5"/><circle r="2.5" fill="#15171C"/></g><g transform="translate(203 128)"><circle r="24" fill="#15171C"/><circle r="15.5" fill="#F2F4F5"/>
+      <path d="M-12 -3 L-3 -12 L12 3 L3 12 Z M12 -3 L3 -12 L-12 3 L-3 12 Z" fill="#15171C"/><circle r="5.5" fill="#F2F4F5"/><circle r="2.5" fill="#15171C"/></g>`, 'art-hero');
 
   window.ART = { sign, signs, kryss, scene, mopedbil };
 })();
