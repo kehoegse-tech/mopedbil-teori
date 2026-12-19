@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mopedbil-teori</title>
+<meta name="description" content="Øv til teoriprøven for mopedbil (AM147) med flervalgsoppgaver og illustrasjoner.">
+<meta name="theme-color" content="#FFF6EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mopedbil">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#FFF6EE; --card:#fff; --ink:#1F2340; --mute:#6B7089; --line:#ECE3DA;
+  --pri:#FF5A6E; --pri-d:#E33E55; --ok:#16A34A; --ok-bg:#E7F8EC; --bad:#DC2626; --bad-bg:#FDECEC;
+  --teal:#19B3A6; --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:17px;line-height:1.4;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+#app{max-width:560px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 28px)}
+h1{font-size:30px;line-height:1.1;margin:0;letter-spacing:-.5px}
+h2{font-size:19px;margin:26px 0 10px}
+.mute{color:var(--mute)} .small{font-size:14px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 1px 0 var(--line),0 8px 24px -16px #1f234033}
+
+/* forside */
+.hero{display:flex;align-items:center;gap:6px;margin:6px 0 14px}
+.hero .art-hero{width:46%;flex:none;margin-right:-6px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--mute)}
+.big{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;margin-top:10px;border-radius:var(--r);
+  background:var(--card);box-shadow:0 1px 0 var(--line),0 8px 24px -16px #1f234033;transition:transform .08s}
+.big:active,.cat:active,.opt:active{transform:scale(.98)}
+.big .ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;flex:none;background:#FFE9EC}
+.big b{display:block;font-size:18px} .big small{color:var(--mute);font-size:14px}
+.big.pri{background:var(--pri);color:#fff;box-shadow:0 10px 24px -10px var(--pri)}
+.big.pri small{color:#ffffffd9} .big.pri .ico{background:#ffffff33}
+.big[disabled]{opacity:.5}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{padding:14px;text-align:left;border-radius:var(--r);background:var(--card);box-shadow:0 1px 0 var(--line);transition:transform .08s}
+.cat .em{font-size:24px} .cat b{display:block;font-size:15.5px;line-height:1.2;margin:6px 0 8px;min-height:2.4em}
+.bar{height:7px;border-radius:9px;background:#F0E8E0;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--teal);transition:width .4s}
+.cat .n{font-size:12.5px;color:var(--mute);margin-top:5px}
+.tip{padding:14px 16px;margin-top:22px;font-size:14.5px;background:#EAF7F6;border-radius:var(--r)}
+footer{margin-top:26px;font-size:12.5px;color:var(--mute);text-align:center}
+footer button{text-decoration:underline;font-size:12.5px;color:var(--mute)}
+
+/* quiz */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.x{width:40px;height:40px;border-radius:50%;background:var(--card);font-size:18px;flex:none;box-shadow:0 1px 0 var(--line)}
+.top .bar{flex:1;height:10px}.top .bar i{background:var(--pri)}
+.cnt{font-size:14px;font-weight:700;color:var(--mute);min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+.timer{font-weight:800;font-size:14px;background:var(--ink);color:#fff;border-radius:99px;padding:5px 11px;font-variant-numeric:tabular-nums}
+.timer.low{background:var(--bad)}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:#fff;box-shadow:0 1px 0 var(--line);margin-bottom:10px}
+.illu{background:#fff;border-radius:var(--r);padding:12px;margin-bottom:14px;display:grid;place-items:center;box-shadow:0 1px 0 var(--line)}
+.art{display:block;max-width:100%}
+.art-sign{width:150px}.art-signs{width:260px}.art-scene{width:100%;border-radius:12px}.art-light{height:190px}
+.q{font-size:20px;font-weight:700;line-height:1.28;margin:0 0 14px;letter-spacing:-.2px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:14px;margin-bottom:10px;border-radius:16px;
+  background:var(--card);border:2px solid var(--line);transition:transform .08s,border-color .15s,background .15s}
+.opt .l{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px;background:#F4EDE6}
+.opt.sel{border-color:var(--ink)} .opt.sel .l{background:var(--ink);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)} .opt.ok .l{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)} .opt.bad .l{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{padding:14px 16px;border-radius:16px;margin:4px 0 14px;animation:pop .25s}
+.fb.ok{background:var(--ok-bg)} .fb.bad{background:var(--bad-bg)}
+.fb b{display:block;margin-bottom:3px}
+@keyframes pop{from{transform:translateY(8px);opacity:0}}
+.btn{display:block;width:100%;padding:16px;border-radius:16px;background:var(--pri);color:#fff;font-weight:800;font-size:18px;box-shadow:0 10px 22px -12px var(--pri)}
+.btn:active{background:var(--pri-d)} .btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.btn[disabled]{opacity:.4}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.dots button{width:30px;height:30px;border-radius:9px;font-size:12.5px;font-weight:700;background:#fff;box-shadow:0 1px 0 var(--line);color:var(--mute)}
+.dots .a{background:#D9F2EF;color:var(--ink)} .dots .cur{outline:2px solid var(--ink)}
+.sticky{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 10px);margin-top:6px}
+
+/* resultat */
+.res{text-align:center;padding:26px 18px}
+.ring{width:150px;height:150px;margin:0 auto 12px;position:relative}
+.ring svg{transform:rotate(-90deg)} .ring div{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800}
+.badge{display:inline-block;padding:6px 14px;border-radius:99px;font-weight:800;margin-bottom:8px}
+.badge.ok{background:var(--ok-bg);color:var(--ok)} .badge.bad{background:var(--bad-bg);color:var(--bad)}
+.rev{padding:14px;margin-top:10px}
+.rev .q{font-size:16.5px;margin-bottom:8px} .rev p{margin:4px 0;font-size:15px}
+.rev .art-sign{width:80px}.rev .art-signs{width:170px}.rev .art-light{height:110px}.rev .illu{box-shadow:none;background:#FAF6F2;padding:8px}
+.w{color:var(--bad)} .r{color:var(--ok)}
+@media (min-width:600px){#app{padding-top:28px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="art.js"></script>
+<script src="questions.js"></script>
+<script>
+(function(){
+'use strict';
+const $app = document.getElementById('app');
+const Q = window.QUESTIONS, CATS = window.CATEGORIES;
+const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); };
+Q.forEach(q => q.id = hash(q.c + q.q + q.a[0]));
+const EXAM = { n: 30, pass: 25, minutes: 60, mix: { vike: 6, skilt: 6, fart: 4, regler: 4, bil: 3, menneske: 3, forhold: 2, ulykke: 2 } };
+const KEY = 'mopedbil-teori-v1';
+let store = { s: {}, exams: [] };            // s[id] = {n: antall svar, ok: siste svar riktig}
+try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const mastered = q => store.s[q.id] && store.s[q.id].ok;
+const wrong = q => store.s[q.id] && store.s[q.id].ok === false;
+const catOf = id => CATS.find(c => c.id === id);
+let ses = null, tick = null;
+
+function record(q, ok) {
+  const s = store.s[q.id] || (store.s[q.id] = { n: 0 });
+  s.n++; s.ok = ok; save();
+}
+/* uøvde og feil først */
+const prio = list => shuffle(list).sort((a, b) => rank(a) - rank(b));
+const rank = q => wrong(q) ? 0 : !store.s[q.id] ? 1 : 2;
+
+/* ---------------- forside ---------------- */
+function home() {
+  clearInterval(tick); ses = null;
+  const nM = Q.filter(mastered).length, nW = Q.filter(wrong).length;
+  const best = store.exams.length ? Math.max(...store.exams.map(e => e.score)) : null;
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  $app.innerHTML = `
+    <div class="hero"><div><h1>Mopedbil-<br>teori</h1><p class="mute" style="margin:8px 0 0">Øv til teoriprøven for klasse AM147.</p></div>${ART.mopedbil()}</div>
+    <div class="statrow">
+      <div class="card stat"><b>${nM}<span style="font-size:14px"> / ${Q.length}</span></b><span>mestret</span></div>
+      <div class="card stat"><b>${nW}</b><span>å øve mer på</span></div>
+      <div class="card stat"><b>${best === null ? '–' : best + '/30'}</b><span>beste prøve</span></div>
+    </div>
+    <button class="big pri" data-go="exam"><span class="ico">📝</span><span><b>Prøveeksamen</b><small>30 spørsmål · 60 minutter · 25 riktige for å bestå</small></span></button>
+    <button class="big" data-go="quick"><span class="ico">⚡</span><span><b>Rask økt</b><small>10 spørsmål – nye og de du har bommet på først</small></span></button>
+    <button class="big" data-go="wrong" ${nW ? '' : 'disabled'}><span class="ico">🎯</span><span><b>Øv på feilene mine</b><small>${nW ? nW + ' spørsmål du svarte feil på sist' : 'Ingen feil å øve på akkurat nå'}</small></span></button>
+    <h2>Øv etter tema</h2>
+    <div class="cats">${CATS.map(c => { const l = Q.filter(q => q.c === c.id), m = l.filter(mastered).length;
+      return `<button class="cat" data-cat="${c.id}"><span class="em">${c.emoji}</span><b>${c.name}</b><div class="bar"><i style="width:${100 * m / l.length}%;background:${c.color}"></i></div><div class="n">${m} av ${l.length}</div></button>`; }).join('')}</div>
+    ${!standalone && ios ? `<div class="tip"><b>Legg appen på Hjem-skjermen:</b> trykk på Del-knappen <span aria-hidden="true">(firkanten med pil opp)</span> i Safari og velg «Legg til på Hjem-skjerm». Da virker den også uten nett.</div>` : ''}
+    <footer>Øvingsoppgaver laget for trening – ikke de offisielle spørsmålene fra Statens vegvesen. Les læreboka i tillegg.<br><br><button data-go="reset">Nullstill framgangen min</button></footer>`;
+  scrollTo(0, 0);
+}
+
+/* ---------------- start økt ---------------- */
+function start(mode, cat) {
+  let list;
+  if (mode === 'exam') list = shuffle(Object.entries(EXAM.mix).flatMap(([c, n]) => shuffle(Q.filter(q => q.c === c)).slice(0, n)));
+  else if (mode === 'quick') list = prio(Q).slice(0, 10);
+  else if (mode === 'wrong') list = shuffle(Q.filter(wrong)).slice(0, 20);
+  else list = prio(Q.filter(q => q.c === cat));
+  if (!list.length) return home();
+  ses = { mode, cat, i: 0, ok: 0, items: list.map(q => ({ q, order: shuffle([0, 1, 2, 3].slice(0, q.a.length)), pick: null })) };
+  if (mode === 'exam') {
+    ses.end = Date.now() + EXAM.minutes * 60000;
+    tick = setInterval(() => { const t = document.querySelector('.timer'); if (!ses) return clearInterval(tick);
+      const left = ses.end - Date.now(); if (left <= 0) return finish(); if (t) { t.textContent = fmt(left); t.classList.toggle('low', left < 300000); } }, 1000);
+  }
+  render();
+}
+const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+/* ---------------- spørsmål ---------------- */
+function render() {
+  const it = ses.items[ses.i], q = it.q, exam = ses.mode === 'exam', done = !exam && it.pick !== null;
+  const c = catOf(q.c), L = 'ABCD';
+  const title = exam ? 'Prøveeksamen' : ses.mode === 'quick' ? 'Rask økt' : ses.mode === 'wrong' ? 'Feilene mine' : c.name;
+  const opts = it.order.map((oi, k) => {
+    let cls = '';
+    if (exam) cls = it.pick === oi ? 'sel' : '';
+    else if (done) cls = oi === 0 ? 'ok' : it.pick === oi ? 'bad' : '';
+    return `<button class="opt ${cls}" data-pick="${oi}" ${done ? 'disabled' : ''}><span class="l">${done && oi === 0 ? '✓' : done && it.pick === oi ? '✕' : L[k]}</span><span>${esc(q.a[oi])}</span></button>`;
+  }).join('');
+  const last = ses.i === ses.items.length - 1;
+  $app.innerHTML = `
+    <div class="top"><button class="x" data-go="quit" aria-label="Avslutt">✕</button>
+      <div class="bar"><i style="width:${100 * (ses.i + (done ? 1 : 0)) / ses.items.length}%"></i></div>
+      ${exam ? `<span class="timer">${fmt(ses.end - Date.now())}</span>` : `<span class="cnt">${ses.i + 1} / ${ses.items.length}</span>`}</div>
+    <span class="chip">${exam ? 'Spørsmål ' + (ses.i + 1) + ' av ' + ses.items.length : c.emoji + ' ' + title}</span>
+    ${q.i ? `<div class="illu">${q.i}</div>` : ''}
+    <p class="q">${esc(q.q)}</p>
+    ${opts}
+    ${done ? `<div class="fb ${it.pick === 0 ? 'ok' : 'bad'}"><b>${it.pick === 0 ? pick(['Riktig! 🎉', 'Helt riktig! ✨', 'Bra! 👏', 'Stemmer! 💪']) : 'Ikke helt 🙈'}</b>${esc(q.e)}</div>
+      <div class="sticky"><button class="btn" data-go="next">${last ? 'Se resultat' : 'Neste'}</button></div>` : ''}
+    ${exam ? `<div class="row"><button class="btn ghost" data-go="prev" ${ses.i ? '' : 'disabled'}>Forrige</button><button class="btn" data-go="${last ? 'deliver' : 'next'}">${last ? 'Lever prøven' : 'Neste'}</button></div>
+      <div class="dots">${ses.items.map((x, k) => `<button data-jump="${k}" class="${x.pick !== null ? 'a' : ''} ${k === ses.i ? 'cur' : ''}">${k + 1}</button>`).join('')}</div>
+      <p class="small mute" style="text-align:center">På prøven får du ikke vite svarene underveis. Du kan gå tilbake og endre.</p>` : ''}`;
+  if (!done) scrollTo(0, 0);
+  else document.querySelector('.fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+function finish() {
+  clearInterval(tick);
+  const exam = ses.mode === 'exam';
+  if (exam) { ses.items.forEach(it => record(it.q, it.pick === 0)); }
+  const score = ses.items.filter(it => it.pick === 0).length, n = ses.items.length;
+  if (exam) { store.exams.push({ t: Date.now(), score }); store.exams = store.exams.slice(-30); save(); }
+  const passed = exam ? score >= EXAM.pass : score / n >= .8;
+  const miss = ses.items.filter(it => it.pick !== 0);
+  const C = 2 * Math.PI * 64;
+  const mode = ses.mode, cat = ses.cat; ses = null;
+  $app.innerHTML = `
+    <div class="top"><button class="x" data-go="home" aria-label="Lukk">✕</button><b>${exam ? 'Prøveeksamen' : 'Resultat'}</b></div>
+    <div class="card res">
+      <div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="#F0E8E0" stroke-width="14"/>
+        <circle cx="75" cy="75" r="64" fill="none" stroke="${passed ? '#16A34A' : '#FF5A6E'}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C * score / n} ${C}"/></svg><div>${score}/${n}</div></div>
+      ${exam ? `<span class="badge ${passed ? 'ok' : 'bad'}">${passed ? 'Bestått 🎉' : 'Ikke bestått'}</span>
+        <p class="mute" style="margin:0">${passed ? 'Du klarte kravet på 25 riktige. Fortsett sånn!' : `Du trenger ${EXAM.pass} riktige. Se gjennom feilene under og prøv igjen.`}</p>`
+      : `<p style="margin:0;font-weight:700">${score === n ? 'Alt riktig! 🌟' : passed ? 'Bra jobba! 👏' : 'Øvelse gjør mester 💪'}</p>`}
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost" data-go="home">Til forsiden</button><button class="btn" data-again="${mode}" data-cat="${cat || ''}">En gang til</button></div>
+    ${miss.length ? `<h2>Disse bør du se på (${miss.length})</h2>` + miss.map(it => `<div class="card rev">
+      ${it.q.i ? `<div class="illu">${it.q.i}</div>` : ''}<p class="q">${esc(it.q.q)}</p>
+      ${it.pick !== null ? `<p class="w">✕ Du svarte: ${esc(it.q.a[it.pick])}</p>` : `<p class="w">✕ Ikke besvart</p>`}
+      <p class="r">✓ Riktig: ${esc(it.q.a[0])}</p><p class="mute">${esc(it.q.e)}</p></div>`).join('') : ''}`;
+  scrollTo(0, 0);
+}
+
+/* ---------------- hendelser ---------------- */
+$app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (d.cat && !d.again) return start('cat', d.cat);
+  if (d.again) return start(d.again, d.cat || undefined);
+  if (d.pick !== undefined) {
+    const it = ses.items[ses.i]; it.pick = +d.pick;
+    if (ses.mode !== 'exam') record(it.q, it.pick === 0);
+    return render();
+  }
+  if (d.jump !== undefined) { ses.i = +d.jump; return render(); }
+  switch (d.go) {
+    case 'exam': case 'quick': case 'wrong': return start(d.go);
+    case 'home': return home();
+    case 'quit': if (ses.mode !== 'exam' || confirm('Avslutte prøven? Svarene blir ikke lagret.')) home(); return;
+    case 'prev': ses.i--; return render();
+    case 'next': if (ses.i < ses.items.length - 1) { ses.i++; return render(); } return finish();
+    case 'deliver': { const un = ses.items.filter(x => x.pick === null).length;
+      if (!un || confirm(`Du har ${un} ubesvarte spørsmål. Levere likevel?`)) finish(); return; }
+    case 'reset': if (confirm('Slette all framgang?')) { store = { s: {}, exams: [] }; save(); home(); } return;
+  }
+});
+home();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
