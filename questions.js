@@ -209,7 +209,7 @@
       e: 'Bremselengden avhenger av fart, føre, dekk og bremser. Tretthet og uoppmerksomhet påvirker reaksjonslengden.' },
     { c: 'fart', q: 'Det har dannet seg en lang kø av biler bak mopedbilen din. Hva bør du gjøre?',
       a: ['Kjøre til side på et trygt sted og slippe dem forbi', 'Kjøre midt i veien så ingen prøver seg', 'Ingenting – de får vente', 'Kjøre på veiskulderen hele tiden'],
-      e: 'Kjører du saktere enn annen trafikk, skal du lette forbikjøring. Bruk busslommer eller avkjørsler når det er trygt. Da unngår du også farlige forbikjøringer.' },
+      e: 'Kjører du saktere enn annen trafikk, skal du lette forbikjøring når det kan gjøres trygt. Bruk et sted der du har lov til å stanse, for eksempel en rasteplass. Ikke stopp i en busslomme for å slippe forbi køen.' },
     { c: 'fart', q: 'En bil er i ferd med å kjøre forbi deg. Hva gjør du?',
       a: ['Holder godt til høyre og øker ikke farten', 'Gir gass så det går fortere', 'Svinger litt ut for å markere plassen min', 'Bremser hardt'],
       e: 'Når du blir forbikjørt, skal du holde til høyre og ikke øke farten. Senk gjerne farten litt om det hjelper den andre å komme trygt forbi.' },
