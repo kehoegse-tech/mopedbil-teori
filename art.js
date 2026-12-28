@@ -24,14 +24,14 @@
   const bCirc = (inner) => `<circle cx="60" cy="60" r="54" fill="${BLUE}"/><circle cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-width="2"/>${inner}`;
   const bSq = (inner) => `<rect x="6" y="6" width="108" height="108" rx="8" fill="${BLUE}"/><rect x="10" y="10" width="100" height="100" rx="6" fill="none" stroke="#fff" stroke-width="2"/>${inner}`;
   const txt = (t, y, size, fill) => `<text x="60" y="${y}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="${size}" fill="${fill || INK}">${t}</text>`;
-  const diamond = `<rect x="20" y="20" width="80" height="80" rx="5" transform="rotate(45 60 60)" fill="#fff" stroke="#222" stroke-width="2.5"/><rect x="32" y="32" width="56" height="56" rx="2" transform="rotate(45 60 60)" fill="${YEL}"/>`;
+  const diamond = `<rect x="20" y="20" width="80" height="80" rx="5" transform="rotate(45 60 60)" fill="#fff" stroke="#222" stroke-width="2.5"/><rect x="32" y="32" width="56" height="56" rx="1" transform="rotate(45 60 60)" fill="${YEL}" stroke="#222" stroke-width="2.5"/>`;
 
   const SIGNS = {
     vike: () => `<path d="M9 18 H111 L60 108 Z" fill="#fff" stroke="${RED}" stroke-width="10" stroke-linejoin="round"/>`,
     stopp: () => `<polygon points="38,6 82,6 114,38 114,82 82,114 38,114 6,82 6,38" fill="${RED}"/><polygon points="40,11 80,11 109,40 109,80 80,109 40,109 11,80 11,40" fill="none" stroke="#fff" stroke-width="3"/>${txt('STOP', 72, 32, '#fff')}`,
     forkjors: () => diamond,
-    forkjorsSlutt: () => diamond + [-12, -4, 4, 12].map(d => `<path d="M${30 + d} ${90 + d} L${90 + d} ${30 + d}" stroke="#222" stroke-width="3"/>`).join(''),
-    forkjorskryss: () => tri(`<path d="M60 40 L72 58 H65 V92 H55 V58 H48 Z" fill="${INK}"/><rect x="40" y="68" width="40" height="6" fill="${INK}"/>`),
+    forkjorsSlutt: () => diamond + `<path d="M30 90 L90 30" stroke="#222" stroke-width="15"/>`,
+    forkjorskryss: () => tri(`<path d="M60 40 L69 52 V68 H81 V76 H69 V94 L60 86 L51 94 V76 H39 V68 H51 V52 Z" fill="${INK}"/>`),
     farligKryss: () => tri(`<path d="M44 52 L76 88 M76 52 L44 88" stroke="${INK}" stroke-width="9"/>`),
     innkjForbudt: () => `<circle cx="60" cy="60" r="54" fill="${RED}"/><rect x="22" y="50" width="76" height="20" rx="2" fill="#fff"/>`,
     forbudtAlle: () => ring(''),
@@ -39,7 +39,7 @@
     fart50: () => ring(txt('50', 78, 50)),
     fart60: () => ring(txt('60', 78, 50)),
     fart80: () => ring(txt('80', 78, 50)),
-    sone30: () => `<rect x="12" y="4" width="96" height="112" rx="8" fill="#fff" stroke="#222" stroke-width="3"/><g transform="translate(22 6) scale(.63)">${ring(txt('30', 78, 50))}</g>${txt('Sone', 106, 24)}`,
+    sone30: () => `<rect x="12" y="4" width="96" height="112" rx="8" fill="#fff" stroke="#222" stroke-width="3"/>${txt('Sone', 29, 22)}<g transform="translate(22 35) scale(.63)">${ring(txt('30', 78, 50))}</g>`,
     parkForbudt: () => `<circle cx="60" cy="60" r="49" fill="${BLUE}" stroke="${RED}" stroke-width="12"/><path d="M26 26 L94 94" stroke="${RED}" stroke-width="12"/>`,
     stansForbudt: () => `<circle cx="60" cy="60" r="49" fill="${BLUE}" stroke="${RED}" stroke-width="12"/><path d="M26 26 L94 94 M94 26 L26 94" stroke="${RED}" stroke-width="12"/>`,
     pabudtHoyre: () => bCirc(`<path d="M24 52 H66 V36 L98 60 L66 84 V68 H24 Z" fill="#fff"/>`),
@@ -167,11 +167,11 @@
        <path d="M210 62 V178" stroke="#1F2340" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)"/>
        <rect x="218" y="106" width="58" height="26" rx="13" fill="#1F2340"/><text x="247" y="124" text-anchor="middle" font-family="Arial" font-weight="800" font-size="14" fill="#fff">? sek</text>`),
     lys: (on) => `<rect width="120" height="240" fill="none"/><rect x="30" y="10" width="60" height="170" rx="16" fill="#1F2340"/><rect x="54" y="180" width="12" height="60" fill="#475569"/>
-       <circle cx="60" cy="42" r="20" fill="${on.includes('r') ? '#FF3B30' : '#4b2a2a'}"/><circle cx="60" cy="95" r="20" fill="${on.includes('g') ? '#FFC81F' : '#4b452a'}"/><circle cx="60" cy="148" r="20" fill="${on.includes('n') ? '#34C759' : '#2a4b33'}"/>`,
+       <circle cx="60" cy="42" r="20" fill="${on.includes('r') ? '#FF3B30' : '#4b2a2a'}"/><circle cx="60" cy="95" r="20" fill="${on.includes('g') ? '#FFC81F' : '#4b452a'}">${on.includes('b') ? '<animate attributeName="fill" values="#FFC81F;#4b452a;#FFC81F" calcMode="discrete" dur="1.2s" repeatCount="indefinite"/>' : ''}</circle><circle cx="60" cy="148" r="20" fill="${on.includes('n') ? '#34C759' : '#2a4b33'}"/>`,
     mork: () => `<rect width="320" height="240" fill="#0f172a"/><rect x="124" y="0" width="72" height="240" fill="#1e293b"/>
        <path d="M160 0 V240" stroke="#a38a2a" stroke-width="2.5" stroke-dasharray="10 8"/>
-       <path d="M168 170 L150 60 L214 60 L190 170 Z" fill="#fde68a" opacity=".28"/>
-       ${walker(204, 34, '#111827')}${walker(204, 96, '#111827')}<rect x="197" y="93" width="14" height="4" fill="#fff"/><text x="232" y="38" font-family="Arial" font-weight="800" font-size="13" fill="#94a3b8">A</text><text x="232" y="100" font-family="Arial" font-weight="800" font-size="13" fill="#fff">B</text>
+       <path d="M168 170 L150 22 L224 22 L190 170 Z" fill="#fde68a" opacity=".20"/>
+       ${walker(204, 138, '#111827')}${walker(204, 34, '#111827')}<rect x="197" y="31" width="14" height="4" fill="#fff"/><text x="232" y="142" font-family="Arial" font-weight="800" font-size="13" fill="#94a3b8">A</text><text x="232" y="38" font-family="Arial" font-weight="800" font-size="13" fill="#fff">B</text>
        ${car(178, 195, 0, 'DU', COL.du)}`,
   };
   const scene = (k, arg) => k === 'lys' ? wrap('0 0 120 240', SCENES.lys(arg), 'art-light') :
