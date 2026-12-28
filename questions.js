@@ -290,7 +290,7 @@
       a: ['16 år', '15 år', '17 år', '18 år'],
       e: 'Aldersgrensen for førerkort klasse AM er 16 år.' },
     { c: 'bil', q: 'Hvilken kode i klasse AM gir førerrett på moped med tre eller fire hjul uavhengig av egenvekt?',
-      a: ['AM147', 'AM146', 'AM145', 'Ingen AM-kode'],
+      a: ['AM147', 'AM146', 'AM145', 'Kode 78 (automatgir)'],
       e: 'AM147 gjelder moped med tre eller fire hjul uten vektgrense for førerretten. AM145/146 gir også rett til tre eller fire hjul inntil 150 kg egenvekt (batterier unntatt for el). AM uten kode, blant annet med klasse B, gir rett til alle mopeder.' },
     { c: 'bil', q: 'En kompis tilbyr å trimme mopedbilen din så den går 70 km/t. Du har bare AM147. Hva er riktig?',
       a: ['Det er ulovlig – kjøretøyet oppfyller ikke mopedkravene, og jeg kan miste førerretten og bli økonomisk ansvarlig', 'Det er lov så lenge jeg holder fartsgrensen', 'Det er lov hvis foreldrene mine sier ja', 'Det er lov utenfor tettbygd strøk'],
