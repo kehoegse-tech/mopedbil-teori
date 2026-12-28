@@ -111,7 +111,8 @@ const $app = document.getElementById('app');
 const Q = window.QUESTIONS, CATS = window.CATEGORIES;
 const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); };
 Q.forEach(q => q.id = hash(q.c + q.q + q.a[0]));
-const EXAM = { n: 30, pass: 25, minutes: 60, mix: { vike: 6, skilt: 6, fart: 4, regler: 4, bil: 3, menneske: 3, forhold: 2, ulykke: 2 } };
+const EXAM = { n: 30, pass: 25, minutes: 60, mix: { vike: 6, skilt: 6, fart: 4, regler: 4, bil: 3, menneske: 3, forhold: 2, ulykke: 2 }, hardMix: { vike: 3, skilt: 3, fart: 2, regler: 2, bil: 2, menneske: 2, forhold: 1, ulykke: 1 } };
+const HARD = Q.filter(q => q.hard);
 const KEY = 'mopedbil-teori-v1';
 let store = { s: {}, exams: [] };            // s[id] = {n: antall svar, ok: siste svar riktig}
 try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
@@ -134,7 +135,7 @@ const rank = q => wrong(q) ? 0 : !store.s[q.id] ? 1 : 2;
 /* ---------------- forside ---------------- */
 function home() {
   clearInterval(tick); ses = null;
-  const nM = Q.filter(mastered).length, nW = Q.filter(wrong).length;
+  const nM = Q.filter(mastered).length, nW = Q.filter(wrong).length, nH = HARD.filter(mastered).length;
   const best = store.exams.length ? Math.max(...store.exams.map(e => e.score)) : null;
   const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -145,21 +146,26 @@ function home() {
       <div class="card stat"><b>${nW}</b><span>å øve mer på</span></div>
       <div class="card stat"><b>${best === null ? '–' : best + '/30'}</b><span>beste prøve</span></div>
     </div>
-    <button class="big pri" data-go="exam"><span class="ico">📝</span><span><b>Prøveeksamen</b><small>30 spørsmål · 60 minutter · 25 riktige for å bestå</small></span></button>
+    <button class="big pri" data-go="exam"><span class="ico">📝</span><span><b>Prøveeksamen</b><small>30 spørsmål · 60 minutter · 25 riktige for å bestå<br>16 vanskelige og 14 ordinære øvingsoppgaver</small></span></button>
+    <button class="big" data-go="hard"><span class="ico">🧩</span><span><b>Vanskelige spørsmål</b><small>${HARD.length} nye situasjonsoppgaver · 15 per økt · ${nH} av ${HARD.length} mestret</small></span></button>
     <button class="big" data-go="quick"><span class="ico">⚡</span><span><b>Rask økt</b><small>10 spørsmål – nye og de du har bommet på først</small></span></button>
     <button class="big" data-go="wrong" ${nW ? '' : 'disabled'}><span class="ico">🎯</span><span><b>Øv på feilene mine</b><small>${nW ? nW + ' spørsmål du svarte feil på sist' : 'Ingen feil å øve på akkurat nå'}</small></span></button>
     <h2>Øv etter tema</h2>
     <div class="cats">${CATS.map(c => { const l = Q.filter(q => q.c === c.id), m = l.filter(mastered).length;
       return `<button class="cat" data-cat="${c.id}"><span class="em">${c.emoji}</span><b>${c.name}</b><div class="bar"><i style="width:${100 * m / l.length}%;background:${c.color}"></i></div><div class="n">${m} av ${l.length}</div></button>`; }).join('')}</div>
     ${!standalone && ios ? `<div class="tip"><b>Legg appen på Hjem-skjermen:</b> trykk på Del-knappen <span aria-hidden="true">(firkanten med pil opp)</span> i Safari og velg «Legg til på Hjem-skjerm». Da virker den også uten nett.</div>` : ''}
-    <footer>Øvingsoppgaver laget for trening – ikke de offisielle spørsmålene fra Statens vegvesen. Les læreboka i tillegg.<br>Gjennomgått 28. desember 2026.<details style="margin:10px 0"><summary style="cursor:pointer;text-decoration:underline">Kilder og regelverk</summary><p style="line-height:1.9"><a href="https://lovdata.no/dokument/SF/forskrift/1986-03-21-747" target="_blank" rel="noopener noreferrer">Trafikkreglene</a> · <a href="https://lovdata.no/dokument/NL/lov/1965-06-18-4" target="_blank" rel="noopener noreferrer">Vegtrafikkloven</a><br><a href="https://www.vegvesen.no/trafikkinformasjon/vei-og-skilt/trafikkskilt-og-henvendelser/trafikkskilt/" target="_blank" rel="noopener noreferrer">Trafikkskilt</a> · <a href="https://www.vegvesen.no/trafikkinformasjon/trafikksikkerhet/trafikkregler/bilens-lys/" target="_blank" rel="noopener noreferrer">Lysbruk</a><br><a href="https://www.vegvesen.no/forerkort/har-forerkort/forerkortklasser/moped-klasse-am/" target="_blank" rel="noopener noreferrer">Klasse AM</a> · <a href="https://www.vegvesen.no/forerkort/ta-forerkort/teoriprove/gjennomforing-av-teoriproven/" target="_blank" rel="noopener noreferrer">Teoriprøven</a><br><a href="https://www.helsenorge.no/forstehjelp/" target="_blank" rel="noopener noreferrer">Førstehjelp (Helsenorge)</a></p></details><br><button data-go="reset">Nullstill framgangen min</button></footer>`;
+    <footer>Øvingsoppgaver laget for trening – ikke de offisielle spørsmålene fra Statens vegvesen. Les læreboka i tillegg.<br>Gjennomgått 28. desember 2026. Prøveeksamen blander ordinære og vanskelige øvingsspørsmål; dette er vår øvingsfordeling, ikke en offisiell fordeling fra Statens vegvesen.<details style="margin:10px 0"><summary style="cursor:pointer;text-decoration:underline">Kilder og regelverk</summary><p style="line-height:1.9"><a href="https://lovdata.no/dokument/SF/forskrift/1986-03-21-747" target="_blank" rel="noopener noreferrer">Trafikkreglene</a> · <a href="https://lovdata.no/dokument/NL/lov/1965-06-18-4" target="_blank" rel="noopener noreferrer">Vegtrafikkloven</a><br><a href="https://www.vegvesen.no/trafikkinformasjon/vei-og-skilt/trafikkskilt-og-henvendelser/trafikkskilt/" target="_blank" rel="noopener noreferrer">Trafikkskilt</a> · <a href="https://www.vegvesen.no/trafikkinformasjon/trafikksikkerhet/trafikkregler/bilens-lys/" target="_blank" rel="noopener noreferrer">Lysbruk</a><br><a href="https://www.vegvesen.no/forerkort/har-forerkort/forerkortklasser/moped-klasse-am/" target="_blank" rel="noopener noreferrer">Klasse AM</a> · <a href="https://www.vegvesen.no/forerkort/ta-forerkort/teoriprove/gjennomforing-av-teoriproven/" target="_blank" rel="noopener noreferrer">Teoriprøven</a><br><a href="https://www.helsenorge.no/forstehjelp/" target="_blank" rel="noopener noreferrer">Førstehjelp (Helsenorge)</a> · <a href="https://www.helsenorge.no/medisiner/bilkjoring-og-legemidler/" target="_blank" rel="noopener noreferrer">Legemidler og kjøring</a><br><a href="https://www.vegvesen.no/forerkort/ta-forerkort/ovelseskjoring/ovelseskjoring-i-de-ulike-forerkortklassene/moped/" target="_blank" rel="noopener noreferrer">Øvelseskjøring AM</a> · <a href="https://www.vegvesen.no/trafikkinformasjon/trafikksikkerhet/trafikkregler/kjoring-i-rundkjoringer/" target="_blank" rel="noopener noreferrer">Rundkjøring</a> · <a href="https://www.vegvesen.no/trafikkinformasjon/trafikksikkerhet/trafikkregler/vikeplikt/vikeplikt-for-syklister/" target="_blank" rel="noopener noreferrer">Vikeplikt og syklister</a></p></details><br><button data-go="reset">Nullstill framgangen min</button></footer>`;
   scrollTo(0, 0);
 }
 
 /* ---------------- start økt ---------------- */
 function start(mode, cat) {
   let list;
-  if (mode === 'exam') list = shuffle(Object.entries(EXAM.mix).flatMap(([c, n]) => shuffle(Q.filter(q => q.c === c)).slice(0, n)));
+  if (mode === 'exam') list = shuffle(Object.entries(EXAM.mix).flatMap(([c, n]) => {
+    const h = EXAM.hardMix[c];
+    return [...shuffle(Q.filter(q => q.c === c && q.hard)).slice(0,h), ...shuffle(Q.filter(q => q.c === c && !q.hard)).slice(0,n-h)];
+  }));
+  else if (mode === 'hard') list = prio(HARD).slice(0, 15);
   else if (mode === 'quick') list = prio(Q).slice(0, 10);
   else if (mode === 'wrong') list = shuffle(Q.filter(wrong)).slice(0, 20);
   else list = prio(Q.filter(q => q.c === cat));
@@ -178,7 +184,7 @@ const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.fl
 function render() {
   const it = ses.items[ses.i], q = it.q, exam = ses.mode === 'exam', done = !exam && it.pick !== null;
   const c = catOf(q.c), L = 'ABCD';
-  const title = exam ? 'Prøveeksamen' : ses.mode === 'quick' ? 'Rask økt' : ses.mode === 'wrong' ? 'Feilene mine' : c.name;
+  const title = exam ? 'Prøveeksamen' : ses.mode === 'quick' ? 'Rask økt' : ses.mode === 'wrong' ? 'Feilene mine' : ses.mode === 'hard' ? 'Vanskelige spørsmål' : c.name;
   const opts = it.order.map((oi, k) => {
     let cls = '';
     if (exam) cls = it.pick === oi ? 'sel' : '';
@@ -190,7 +196,7 @@ function render() {
     <div class="top"><button class="x" data-go="quit" aria-label="Avslutt">✕</button>
       <div class="bar"><i style="width:${100 * (ses.i + (done ? 1 : 0)) / ses.items.length}%"></i></div>
       ${exam ? `<span class="timer">${fmt(ses.end - Date.now())}</span>` : `<span class="cnt">${ses.i + 1} / ${ses.items.length}</span>`}</div>
-    <span class="chip">${exam ? 'Spørsmål ' + (ses.i + 1) + ' av ' + ses.items.length : c.emoji + ' ' + title}</span>
+    <span class="chip">${exam ? 'Spørsmål ' + (ses.i + 1) + ' av ' + ses.items.length : c.emoji + ' ' + title + (q.hard && ses.mode !== 'hard' ? ' · Vanskelig' : '')}</span>
     ${q.i ? `<div class="illu">${q.i}</div>` : ''}
     <p class="q">${esc(q.q)}</p>
     ${opts}
@@ -244,7 +250,7 @@ $app.addEventListener('click', e => {
   }
   if (d.jump !== undefined) { ses.i = +d.jump; return render(); }
   switch (d.go) {
-    case 'exam': case 'quick': case 'wrong': return start(d.go);
+    case 'exam': case 'quick': case 'wrong': case 'hard': return start(d.go);
     case 'home': return home();
     case 'quit': if (ses.mode !== 'exam' || confirm('Avslutte prøven? Svarene blir ikke lagret.')) home(); return;
     case 'prev': ses.i--; return render();
